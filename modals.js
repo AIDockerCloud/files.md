@@ -264,7 +264,10 @@ class SearchModal {
 
         const inputField = document.getElementById('search-input');
         inputField.value = text;
-        inputField.placeholder = fullText ? 'Search in files...' : 'Go to file...';
+        const canTranslate = (typeof t === 'function');
+        inputField.placeholder = fullText
+            ? (canTranslate ? t('search.placeholder_fulltext') : 'Search in files...')
+            : (canTranslate ? t('search.placeholder') : 'Go to file...');
         inputField.focus();
 
         this.focusedIndex = 0;

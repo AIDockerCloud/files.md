@@ -67,7 +67,7 @@ async function init() {
     const stuckTimer = setTimeout(() => {
         isLoadingLocalFiles = false;
         document.getElementById('open-folder').style.display = 'flex';
-        alert('Can\'t access folder.\n\nPlease, reopen the folder again and check "Allow on every visit" checkbox');
+        alert((typeof t === 'function') ? t('dialog.cant_access_folder') : 'Can\'t access folder.\n\nPlease, reopen the folder again and check "Allow on every visit" checkbox');
     }, STUCK_LOAD_TIMEOUT);
 
     const savedDirHandle = await getSavedRootDirHandle();
@@ -797,7 +797,7 @@ document.addEventListener('keydown', (event) => {
     if ((event.metaKey || event.ctrlKey) && !event.shiftKey && !event.altKey && event.key === 's') {
         event.preventDefault();
         const keystroke = navigator.platform.toLowerCase().includes('mac') ? '⌘S' : 'Ctrl+S';
-        showToast(`It is autosaved, no need to press ${keystroke} :)`);
+        showToast((typeof t === 'function') ? t('toast.autosaved', { key: keystroke }) : `It is autosaved, no need to press ${keystroke} :)`);
     }
 });
 

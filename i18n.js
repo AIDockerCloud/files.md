@@ -19,6 +19,7 @@
 
             // Placeholders
             'search.placeholder': '跳转到文件...',
+            'search.placeholder_fulltext': '全文搜索...',
             'move.placeholder': '移动到文件夹...',
             'chat.placeholder': '记录你的想法...',
 
@@ -56,6 +57,12 @@
             'menu.delete': '删除',
             'menu.move': '移动',
 
+            // Toasts
+            'toast.copied': '已复制！',
+            'toast.autosaved': '已自动保存，无需按 {key} :)',
+            'toast.filename_invalid': '文件名不能包含 "{char}"',
+            'toast.file_exists': '文件 "{name}" 已存在',
+
             // Dialogs, Prompts & Alerts
             'dialog.create_file_failed': '创建文件失败: ',
             'dialog.new_dir_name': '新文件夹名称:',
@@ -78,7 +85,11 @@
             'dialog.voice_save_failed': '保存语音消息失败。',
             'dialog.voice_save_err': '保存语音消息出错: ',
             'dialog.save_file_failed': '保存文件失败，请重试。',
-            'dialog.save_file_err': '保存文件出错: '
+            'dialog.save_file_err': '保存文件出错: ',
+            'dialog.rename_failed_to': '无法重命名为 "{name}"：{error}',
+            'dialog.sync_too_many_deletes': '同步时发现超过 20 个待删除文件（{count} 个），已中止。请手动确认：可能是本地存储里的 "files" 异常为空，但磁盘上仍有实际文件。',
+            'dialog.sync_deleted_sample': '前 10 个文件：',
+            'dialog.files_walk_loop': '遍历文件时出现死循环'
         },
         en: {
             // Document Title
@@ -98,6 +109,7 @@
 
             // Placeholders
             'search.placeholder': 'Go to file...',
+            'search.placeholder_fulltext': 'Search in files...',
             'move.placeholder': 'Move to folder...',
             'chat.placeholder': 'Dump your thoughts...',
 
@@ -135,6 +147,12 @@
             'menu.delete': 'Delete',
             'menu.move': 'Move',
 
+            // Toasts
+            'toast.copied': 'Copied!',
+            'toast.autosaved': 'It is autosaved, no need to press {key} :)',
+            'toast.filename_invalid': 'Filename cannot contain "{char}"',
+            'toast.file_exists': 'File "{name}" already exists',
+
             // Dialogs, Prompts & Alerts
             'dialog.create_file_failed': 'Create file failed: ',
             'dialog.new_dir_name': 'New directory name:',
@@ -157,7 +175,11 @@
             'dialog.voice_save_failed': 'Failed to save voice message.',
             'dialog.voice_save_err': 'Error saving voice message: ',
             'dialog.save_file_failed': 'Failed to save the file. Please try again.',
-            'dialog.save_file_err': 'Error saving file: '
+            'dialog.save_file_err': 'Error saving file: ',
+            'dialog.rename_failed_to': 'Cannot rename file to "{name}": {error}',
+            'dialog.sync_too_many_deletes': 'Trying to delete more than 20 deleted files during sync ({count}). I won\'t proceed, please resolve the issue manually. Probably "files" is empty in local storage for some reason, but there are actual files on the disk.',
+            'dialog.sync_deleted_sample': 'First 10 files: ',
+            'dialog.files_walk_loop': 'An infinite loop during files walk'
         }
     };
 
