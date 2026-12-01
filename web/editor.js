@@ -503,7 +503,7 @@ function initEditor(el) {
 
     function showCopiedToast() {
         const toast = document.createElement('div');
-        toast.textContent = 'Copied!';
+        toast.textContent = (typeof t === 'function') ? t('toast.copied') : 'Copied!';
         toast.style.cssText = `
             position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
             background: var(--col-bg-alt); color: var(--col-tx); padding: 8px 16px; border-radius: 5px;

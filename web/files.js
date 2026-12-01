@@ -785,9 +785,9 @@ async function collectModifiedAndDeletedFiles() {
 
     // If there are too many deleted files, prob something is wrong, throw an alert
     if (deleted.length > 20) {
-        alert(`Trying to delete more than 20 deleted files during sync (${deleted.length}). I won't proceed, please resolve the issue manually. Probably "files" is empty in local stroage for some reason, but there are actual files on the disk.`);
+        alert((typeof t === 'function') ? t('dialog.sync_too_many_deletes', { count: deleted.length }) : `Trying to delete more than 20 deleted files during sync (${deleted.length}). I won't proceed, please resolve the issue manually. Probably "files" is empty in local stroage for some reason, but there are actual files on the disk.`);
         // Show first 10 files
-        alert('First 10 files: \n' + deleted.slice(0, 10).join('\n'));
+        alert(((typeof t === 'function') ? t('dialog.sync_deleted_sample') : 'First 10 files: ') + '\n' + deleted.slice(0, 10).join('\n'));
         localStorage.removeItem("server");
         throw new Error('Too many deleted files during sync, aborting.');
         deleted = [];
@@ -1350,7 +1350,7 @@ async function syncCurrentFile(switchAwayEditor = false) {
         const rawFromHeader = ucfirst(fromHeaderToFilename(firstLine));
         const badHeaderChar = findForbiddenChar(rawFromHeader);
         if (badHeaderChar !== null) {
-            showToast(`Filename cannot contain "${badHeaderChar}"`);
+            showToast((typeof t === 'function') ? t('toast.filename_invalid', { char: badHeaderChar }) : `Filename cannot contain "${badHeaderChar}"`);
         }
         let newFilename = sanitizeFilename(rawFromHeader);
         // If filename is empty, generate an available "Untitled" name
@@ -1389,7 +1389,7 @@ async function syncCurrentFile(switchAwayEditor = false) {
             const nameTaken = dirFiles && Object.keys(dirFiles).some(
                 name => !name.endsWith('/') && name.toLowerCase() === newFilename.toLowerCase());
             if (nameTaken) {
-                showToast(`File "${trimPostfix(newFilename, '.md')}" already exists`);
+                showToast((typeof t === 'function') ? t('toast.file_exists', { name: trimPostfix(newFilename, '.md') }) : `File "${trimPostfix(newFilename, '.md')}" already exists`);
                 isMessingWithCurrentEditor = false;
                 return;
             }
@@ -1405,7 +1405,7 @@ async function syncCurrentFile(switchAwayEditor = false) {
                 newHandle = await getFileHandle(newPath, true);
             } catch (error) {
                 logError('Cannot rename, filesystem rejected new name:', newPath, error);
-                alert(`Cannot rename file to "${newFilename}": ${error.message || error.name}`);
+                alert((typeof t === 'function') ? t('dialog.rename_failed_to', { name: newFilename, error: error.message || error.name }) : `Cannot rename file to "${newFilename}": ${error.message || error.name}`);
                 isMessingWithCurrentEditor = false;
                 return;
             }
@@ -1570,7 +1570,7 @@ function walk(obj, callback, path = '/') {
         iterations++;
         if (iterations > maxAllowedIterations) {
             log(currentPath);
-            alert("An infinite loop during files walk");
+            alert((typeof t === 'function') ? t('dialog.files_walk_loop') : "An infinite loop during files walk");
             return;
         }
 
