@@ -376,13 +376,44 @@ a:hover {
     border-radius: 5px;
 }
 
-.CodeMirror-scroll {
-    padding: 2em 0;
+#search-results li.content-match {
+    white-space: normal;
+    word-break: break-word;
+}
+
+.content-match-snippet {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.content-match-snippet mark {
+    background: rgba(255, 196, 0, 0.35);
+    color: inherit;
+    border-radius: 3px;
+}
+
+#search-results .focused .content-match-snippet mark {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.content-match-path {
+    margin-top: 2px;
+    font-size: 0.85em;
+    opacity: 0.6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.CodeMirror .CodeMirror-lines {
+    padding-top: 2em;
 }
 
 /*Center editor1 when there's no editor2*/
 .CodeMirror-scroll {
-    padding: 2em calc((100% - var(--normal-width)) / 2);
+    padding: 0 calc((100% - var(--normal-width)) / 2);
 }
 
 /* When editor2 opens, shift editor1's content into the left half of the
@@ -396,8 +427,6 @@ a:hover {
    to the editor1 container's left edge, but its width still equals
    --normal-width so no re-flow happens. */
 #content.editor2-open .CodeMirror-scroll {
-    padding-top: 2em;
-    padding-bottom: 2em;
     padding-left: max(0px, calc((100% - var(--normal-width)) / 2 - 25vw));
     padding-right: calc(100% - var(--normal-width) - max(0px, calc((100% - var(--normal-width)) / 2 - 25vw)));
 }
@@ -579,6 +608,16 @@ pre.HyperMD-task-line span.cm-formatting-list-ul.hmd-hidden-token + .cm-formatti
 /*For some reason ``` in code aren't hidden*/
 .HyperMD-codeblock .hmd-hidden-token {
     display: none !important;
+}
+
+.cm-s-hypermd-light pre.HyperMD-codeblock .cm-header {
+    font-size: inherit !important;
+    line-height: inherit !important;
+}
+
+.cm-s-hypermd-light pre.HyperMD-codeblock span.cm-variable-2,
+.cm-s-hypermd-light pre.HyperMD-codeblock span.cm-variable-3 {
+    color: inherit;
 }
 
 /*Hide (...) in links. Don't hide links after images.
@@ -1102,4 +1141,25 @@ pre.HyperMD-codeblock-end {
 #sync-status.bad {
     background: var(--color-neo-orange);
     opacity: 1;
+}
+
+#sidebar, #content {
+    transition: opacity 0.15s;
+}
+
+body:has(#search:not([style*="display: none"])) :is(#sidebar, #content),
+body:has(#move:not([style*="display: none"])) :is(#sidebar, #content) {
+    opacity: 0.4;
+}
+
+.CodeMirror-linebackground.hmd-flash-line {
+    left: -3px;
+    right: -3px;
+    border-radius: 4px;
+    animation: hmd-flash-line 1.5s ease-out forwards;
+}
+
+@keyframes hmd-flash-line {
+    0%, 40% { background: color-mix(in srgb, var(--col-link), transparent 88%); }
+    100% { background: transparent; }
 }
